@@ -1,9 +1,9 @@
-import { type User } from ".";
+import { type User } from "./types";
 import api from ".";
 import {isAxiosError} from "axios";
 
 
-export async function getUsers(): Promise<User[] | undefined> {
+export async function fetchUsers(): Promise<User[] | undefined> {
     try {
         const { data } = await api.get<User[]>('/users');
         return data;

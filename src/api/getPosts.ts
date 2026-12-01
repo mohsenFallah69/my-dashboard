@@ -1,9 +1,9 @@
-import { type Post } from ".";
+import { type Post } from "./types";
 import api from ".";
 import {isAxiosError} from "axios";
 
 
-export async function getUsers(): Promise<Post[] | undefined> {
+export async function fetchPosts(): Promise<Post[] | undefined> {
     try {
         const { data } = await api.get<Post[]>('/posts');
         return data;
