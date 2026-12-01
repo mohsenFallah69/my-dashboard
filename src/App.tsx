@@ -1,10 +1,15 @@
+import { BrowserRouter, Routes, Route } from "react-router";
+import Home from '@/Pages/Home'
 
 function App() {
 
   return (
-    <>
-      <div>Welcome to dashboard</div>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {/* <Route path="about" element={<Users />} /> */}
+      </Routes>
+    </BrowserRouter>
   )
 }
 
