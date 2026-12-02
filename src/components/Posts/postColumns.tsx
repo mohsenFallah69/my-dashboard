@@ -19,7 +19,7 @@ export const postColumns = columnHelper.columns([
     columnHelper.accessor("title", {
         header: "Title",
         cell: ({ row }) => (
-            <div className="max-w-[50px] text-wrap whitespace-pre">
+            <div className="max-w-[50px] text-wrap">
                 {row.getValue("title")}
             </div>
         ),
