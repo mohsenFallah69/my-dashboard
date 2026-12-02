@@ -1,6 +1,7 @@
 import { fetchUsers } from "@/api/getUsers";
 import { useQuery } from "@tanstack/react-query";
-import { TableOfUsers } from "./UsersTable";
+import { userColumns } from "./userColumns"
+import DataTable from "@/components/Table/DataTable"
 
 
 interface UsersProps {
@@ -21,7 +22,7 @@ function Users({ enabled }: UsersProps) {
 
     return (
         <div>
-            {data ? <TableOfUsers users={data}/> : ''}
+            {data ? <DataTable data={data} columns={userColumns} /> : ''}
         </div>
     )
 }

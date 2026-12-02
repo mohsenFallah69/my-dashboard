@@ -1,6 +1,7 @@
 import { fetchPosts } from "@/api/getPosts";
 import { useQuery } from "@tanstack/react-query";
-import { TableOfPosts } from "./PostsTable";
+import { postColumns } from "./postColumns"
+import DataTable from "@/components/Table/DataTable"
 
 
 interface PostsProps {
@@ -21,7 +22,7 @@ function Posts({ enabled }: PostsProps) {
 
     return (
         <div>
-            {data ? <TableOfPosts posts={data}/> : ''}
+            {data ? <DataTable data={data} columns={postColumns} /> : ''}
         </div>
     )
 }
