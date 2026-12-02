@@ -15,7 +15,7 @@ function Home() {
         <Layout>
             <div className="flex flex-1 flex-col md:flex-row">
                 <Sidebar setTableName={setTableName} />
-                <div className="w-full sm:w-4/6 p-10">
+                <div className="w-full p-10" dir="ltr">
                     {tableName && (
                         <>
                             {showPosts ? < Posts enabled={showPosts} />
