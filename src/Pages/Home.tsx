@@ -7,15 +7,22 @@ import Sidebar from "@/components/Layout/Sidebar";
 
 
 function Home() {
-    const [showPosts, setShowPosts] = useState(false)
-    const [showUsers, setShowUsers] = useState(false)
+    const [tableName, setTableName] = useState<'users' | 'posts' | ''>('')
+    const showPosts = tableName === 'posts'
+    const showUsers = tableName === 'users'
 
     return (
         <Layout>
-            <Sidebar setShowPosts={setShowPosts} setShowUsers={setShowUsers}/>
-            <div>
-                <Posts enabled={showPosts} />
-                <Users enabled={showUsers} />
+            <div className="flex flex-1 flex-col md:flex-row">
+                <Sidebar setTableName={setTableName} />
+                <div className="w-full sm:w-4/6 p-10">
+                    {tableName && (
+                        <>
+                            {showPosts ? < Posts enabled={showPosts} />
+                                : <Users enabled={showUsers} />}
+                        </>
+                    )}
+                </div>
             </div>
         </Layout>
     )

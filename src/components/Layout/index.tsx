@@ -14,7 +14,7 @@ const Layout = ({ children }: Props) => {
 
     return (
         <div className={cn(
-            "w-full min-h-screen border-b transition-colors",
+            "w-full min-h-screen border-b flex flex-col",
             theme === 'dark' ? "border-stone-800 bg-stone-950 text-white" : "border-stone-200 bg-stone-50"
         )}
             dir="rtl"

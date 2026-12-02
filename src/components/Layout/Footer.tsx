@@ -8,7 +8,7 @@ const Footer = () => {
   return (
     <footer
       className={cn(
-        "w-full border-t transition-colors absolute bottom-0"
+        "w-full border-t transition-colors h-[64px]"
       )}
     >
       <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6">

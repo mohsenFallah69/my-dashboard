@@ -3,31 +3,37 @@ import { useTheme } from '@/store/useTheme';
 
 
 interface Props {
-    setShowPosts: React.Dispatch<React.SetStateAction<boolean>>
-    setShowUsers: React.Dispatch<React.SetStateAction<boolean>>
+    setTableName: React.Dispatch<React.SetStateAction<'users' | 'posts' | ''>>
+    classNames?: string
 }
 
-const Sidebar = ({ setShowPosts, setShowUsers }: Props) => {
+const Sidebar = ({ setTableName,  classNames='' }: Props) => {
     const theme = useTheme();
     const dark = theme == 'dark'
 
     const handleClickPosts = () => {
-        setShowPosts(true);
+        setTableName('posts');
     };
 
     const handleClickUsers = () => {
-        setShowUsers(true);
+        setTableName('users');
     };
 
     return (
         <div id="hs-sidebar-basic-usage"
-            className={`hs-overlay [--auto-close:lg] 
-            lg:block lg:bottom-0 w-64
-            fixed top-[65px] inset-s-0 bottom-0 z-60
-            bg-sidebar border-e border-sidebar-line ${dark ? "border-stone-700 bg-stone-800" : "border-stone-300 bg-stone-100"}`}
+            className={
+            `hs-overlay [--auto-close:lg] 
+            lg:block lg:bottom-0 
+            p-4
+            inset-s-0 bottom-0 z-60
+            min-h-full
+            bg-sidebar border-e border-sidebar-line 
+            ${classNames}
+            ${dark ? "border-stone-700 bg-stone-800" : "border-stone-300 bg-stone-100"}`
+            }
             role="dialog" aria-label="Sidebar"
         >
-            <nav className="h-full overflow-y-auto pt-10 pl-8">
+            <nav className="h-full overflow-y-auto pt-10 pl-8 w-full">
                 <ul className="space-y-1">
                     <li>
                         <Button onClick={handleClickUsers}>لیست کاربران</Button>

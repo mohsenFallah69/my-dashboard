@@ -11,7 +11,7 @@ const Header = () => {
 
   return (
     <header className="w-full border-b transition-colors">
-      <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6">
+      <div className="mx-auto flex h-[64px] max-w-3xl items-center justify-between px-6">
         <p className="text-shadow-accent">داشبورد</p>
 
         <button
