@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cn } from "cn"
+import { useTheme } from '@/store/useTheme';
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
@@ -17,10 +18,12 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+  const theme = useTheme();
+  const dark = theme == 'dark'
   return (
     <thead
       data-slot="table-header"
-      className={cn("[&_tr]:border-b", className)}
+      className={cn("[&_tr]:border-b", className, dark ? "border-stone-700 bg-stone-800" : "border-stone-300 bg-stone-100")}
       {...props}
     />
   )
@@ -63,6 +66,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+
   return (
     <th
       data-slot="table-head"

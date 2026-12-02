@@ -1,15 +1,17 @@
-import { fetchUsers } from "@/api/getUsers";
+import { fetchPosts } from "@/api/getPosts";
 import { useQuery } from "@tanstack/react-query";
+import { TableOfPosts } from "./PostsTable";
 
-interface Props {
+
+interface PostsProps {
     enabled: boolean
 }
 
-function Users({ enabled }: Props) {
+function Posts({ enabled }: PostsProps) {
 
     const { error, data, isFetching } = useQuery({
-        queryKey: ['users'],
-        queryFn: fetchUsers,
+        queryKey: ['posts'],
+        queryFn: fetchPosts,
         enabled
     })
 
@@ -19,9 +21,9 @@ function Users({ enabled }: Props) {
 
     return (
         <div>
-            {data ? data.map((item, index) => <p key={index}>{item.name}</p>) : ''}
+            {data ? <TableOfPosts posts={data}/> : ''}
         </div>
     )
 }
 
-export default Users
+export default Posts
