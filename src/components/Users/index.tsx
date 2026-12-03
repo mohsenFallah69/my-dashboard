@@ -1,8 +1,7 @@
-import { fetchUsers } from "@/api/getUsers";
-import { useQuery } from "@tanstack/react-query";
+import { useGetUsers } from "@/api/getUsers";
 import { userColumns } from "./userColumns"
 import DataTable from "@/components/Table/DataTable"
-import { Spinner } from "@/components/ui/spinner"
+import ApiLayout from "../Layout/ApiLayout";
 
 
 interface UsersProps {
@@ -11,20 +10,14 @@ interface UsersProps {
 
 function Users({ enabled }: UsersProps) {
 
-    const { error, data, isFetching } = useQuery({
-        queryKey: ['users'],
-        queryFn: fetchUsers,
+    const { error, data, isFetching } = useGetUsers({
         enabled
     })
 
-    if (isFetching) return <Spinner className="m-auto"/>
-
-    if (error) return 'An error has occurred: ' + error.message
-
     return (
-        <div>
+        <ApiLayout error={error} isLoading={isFetching}>
             {data ? <DataTable data={data} columns={userColumns} /> : ''}
-        </div>
+        </ApiLayout>
     )
 }
 

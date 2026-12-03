@@ -3,7 +3,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
 import { type DataTableFeatures } from "@/components/Table/data-table-features"
-import type { User } from "@/api/types"
+import type { User } from "@/types/apiTypes"
 
 const columnHelper = createColumnHelper<DataTableFeatures, User>()
 

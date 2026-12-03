@@ -1,8 +1,7 @@
-import { fetchPosts } from "@/api/getPosts";
-import { useQuery } from "@tanstack/react-query";
+import { useGetPosts } from "@/api/getPosts";
 import { postColumns } from "./postColumns"
 import DataTable from "@/components/Table/DataTable"
-import { Spinner } from "@/components/ui/spinner";
+import ApiLayout from "@/components/Layout/ApiLayout";
 
 
 interface PostsProps {
@@ -11,20 +10,12 @@ interface PostsProps {
 
 function Posts({ enabled }: PostsProps) {
 
-    const { error, data, isFetching } = useQuery({
-        queryKey: ['posts'],
-        queryFn: fetchPosts,
-        enabled
-    })
-
-    if (isFetching) return <Spinner className="m-auto"/>
-
-    if (error) return 'An error has occurred: ' + error.message
+    const { error, data, isFetching } = useGetPosts({ enabled })
 
     return (
-        <div>
-            {data ? <DataTable data={data} columns={postColumns} /> : ''}
-        </div>
+        <ApiLayout error={error} isLoading={isFetching}>
+                {data ? <DataTable data={data} columns={postColumns} /> : ''}
+        </ApiLayout>
     )
 }
 

@@ -1,17 +1,26 @@
-import { type User } from "./types";
+import { type User } from "@/types/apiTypes";
 import api from ".";
-import {isAxiosError} from "axios";
+import { useQuery } from "@tanstack/react-query";
 
 
-export async function fetchUsers(): Promise<User[] | undefined> {
-    try {
-        const { data } = await api.get<User[]>('/users');
-        return data;
-    } catch (error) {
-        if (isAxiosError(error)) {
-            console.error('Failed to fetch users:', error.response?.status, error.message);
-        } else {
-            throw error;
-        }
+async function fetchUsers(): Promise<User[] | undefined> {
+    const { data } = await api.get<User[]>('/users');
+    return data;
+}
+
+interface Props {
+    enabled: boolean
+}
+export const useGetUsers = ({ enabled }: Props) => {
+    const { error, data, isFetching } = useQuery({
+        queryKey: ['posts'],
+        queryFn: fetchUsers,
+        enabled
+    })
+
+    return {
+        error,
+        data,
+        isFetching
     }
 }

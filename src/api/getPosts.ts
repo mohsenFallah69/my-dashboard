@@ -1,18 +1,26 @@
-import { type Post } from "./types";
+import { type Post } from "../types/apiTypes";
 import api from ".";
-import {isAxiosError} from "axios";
+import { useQuery } from "@tanstack/react-query";
 
 
-export async function fetchPosts(): Promise<Post[] | undefined> {
-    try {
-        const { data } = await api.get<Post[]>('/posts');
-        return data;
-    } catch (error) {
-        if (isAxiosError(error)) {
-            // error.response?.data is typed as ApiError
-            console.error('Failed to fetch posts:', error.response?.status, error.message);
-        } else {
-            throw error;
-        }
+async function fetchPosts(): Promise<Post[] | undefined> {
+    const { data } = await api.get<Post[]>('/posts');
+    return data;
+}
+
+interface Props {
+    enabled: boolean
+}
+export const useGetPosts = ({ enabled }: Props) => {
+    const { error, data, isFetching } = useQuery({
+        queryKey: ['posts'],
+        queryFn: fetchPosts,
+        enabled
+    })
+
+    return {
+        error,
+        data,
+        isFetching
     }
 }
