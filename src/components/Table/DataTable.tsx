@@ -1,6 +1,6 @@
 "use client"
 
-import { useTable, type ColumnDef, type Header, type RowData } from "@tanstack/react-table"
+import { useTable, type ColumnDef, type RowData } from "@tanstack/react-table"
 
 import {
   Table,

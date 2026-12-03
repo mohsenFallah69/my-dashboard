@@ -18,11 +18,11 @@ const RootLayout = ({ children }: Props) => {
         }
     }, [isDarkMode])
 
-    return (<html>
-        <body>
+    return (
+        <>
             {children}
-        </body>
-    </html>)
+        </>
+    )
 }
 
 export default RootLayout
