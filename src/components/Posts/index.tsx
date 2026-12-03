@@ -2,6 +2,7 @@ import { fetchPosts } from "@/api/getPosts";
 import { useQuery } from "@tanstack/react-query";
 import { postColumns } from "./postColumns"
 import DataTable from "@/components/Table/DataTable"
+import { Spinner } from "@/components/ui/spinner";
 
 
 interface PostsProps {
@@ -16,7 +17,7 @@ function Posts({ enabled }: PostsProps) {
         enabled
     })
 
-    if (isFetching) return 'Loading...'
+    if (isFetching) return <Spinner className="m-auto"/>
 
     if (error) return 'An error has occurred: ' + error.message
 
