@@ -1,19 +1,9 @@
 import { Button } from "../ui/button"
+import { useNavigate } from "react-router";
 
 
-interface Props {
-    setTableName: React.Dispatch<React.SetStateAction<'users' | 'posts' | ''>>
-}
-
-const Sidebar = ({ setTableName}: Props) => {
-
-    const handleClickPosts = () => {
-        setTableName('posts');
-    };
-
-    const handleClickUsers = () => {
-        setTableName('users');
-    };
+const Sidebar = () => {
+    const navigate = useNavigate();
 
     return (
         <div id="hs-sidebar-basic-usage"
@@ -24,10 +14,10 @@ const Sidebar = ({ setTableName}: Props) => {
             <nav className="h-full overflow-y-auto w-full flex justify-center">
                 <ul className="space-y-1">
                     <li>
-                        <Button onClick={handleClickUsers}>لیست کاربران</Button>
+                        <Button onClick={() => navigate("/users")}>لیست کاربران</Button>
                     </li>
                     <li>
-                        <Button onClick={handleClickPosts}>لیست پست ها</Button>
+                        <Button onClick={() => navigate("/posts")}>لیست پست ها</Button>
                     </li>
                 </ul>
             </nav>

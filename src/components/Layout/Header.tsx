@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react"
 import { useSetToggleTheme, useTheme } from '@/store/useTheme';
+import { Link } from "react-router";
 
 const Header = () => {
   const theme = useTheme()
@@ -10,7 +11,9 @@ const Header = () => {
   return (
     <header className="w-full border-b transition-colors">
       <div className="mx-auto flex h-[64px] max-w-3xl items-center justify-between px-6">
-        <p className="text-shadow-accent">داشبورد</p>
+        <Link className="text-shadow-accent" to='/'>خانه</Link>
+
+        <span>به سامانه ی داده کاوش خوش آمدید</span>
 
         <button
           onClick={setToggleTheme}

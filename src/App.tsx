@@ -1,12 +1,16 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import Home from '@/Pages/Home'
+import HomePage from '@/pages/Home'
+import UsersPage from "./pages/Users";
+import PostsPage from "./pages/Posts";
 
 function App() {
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/users" element={<UsersPage />} />
+        <Route path="/posts" element={<PostsPage />} />
+        <Route path="/" element={<HomePage />} />
       </Routes>
     </BrowserRouter>
   )
